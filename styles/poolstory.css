@@ -1,0 +1,345 @@
+.poolstory-detail-page {
+  --pool-blue: #58d8ff;
+  --pool-pink: #ff6ea8;
+  --pool-panel: rgba(8, 15, 28, 0.8);
+  background:
+    radial-gradient(circle at 15% 8%, rgba(88, 216, 255, 0.16), transparent 30%),
+    radial-gradient(circle at 85% 20%, rgba(255, 110, 168, 0.12), transparent 28%),
+    linear-gradient(145deg, #071728, #08030c 65%);
+}
+
+.poolstory-hero .hero {
+  padding-bottom: 4rem;
+}
+
+.poolstory-detail-page .game-project-label {
+  color: var(--pool-blue);
+}
+
+.poolstory-lead {
+  max-width: 800px;
+}
+
+.poolstory-hero-image {
+  overflow: hidden;
+  width: min(1000px, 100%);
+  aspect-ratio: 21 / 8;
+  margin: 2rem auto 0;
+  border: 1px solid rgba(88, 216, 255, 0.3);
+  border-radius: var(--radius);
+  background: #071728;
+}
+
+.poolstory-hero-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.project-facts {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.12);
+  text-align: left;
+}
+
+.project-facts div {
+  padding: 1.25rem;
+  background: rgba(5, 12, 24, 0.94);
+}
+
+.project-facts dt {
+  color: var(--pool-blue);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-facts dd {
+  margin-top: 0.4rem;
+  color: var(--light);
+}
+
+.case-section {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+.case-section__heading {
+  max-width: 800px;
+  margin-bottom: 2rem;
+}
+
+.case-section__heading h2,
+.case-conclusion h2 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.case-section__heading h2::after,
+.case-conclusion h2::after {
+  background: var(--pool-blue);
+}
+
+.case-copy,
+.case-intro {
+  max-width: 820px;
+}
+
+.case-copy p + p {
+  margin-top: 1rem;
+}
+
+.impact-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.impact-grid article {
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  background: var(--pool-panel);
+}
+
+.impact-grid h3 {
+  margin: 0 0 0.6rem;
+  color: var(--pool-blue);
+}
+
+.match-flow {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  list-style: none;
+  counter-reset: match-step;
+}
+
+.match-flow li {
+  min-height: 145px;
+  padding: 1.25rem;
+  border-top: 3px solid var(--pool-blue);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--pool-panel);
+  counter-increment: match-step;
+}
+
+.match-flow li::before {
+  content: "0" counter(match-step);
+  display: block;
+  margin-bottom: 1.5rem;
+  color: var(--pool-pink);
+  font-weight: 800;
+}
+
+.match-flow span,
+.match-flow small {
+  display: block;
+}
+
+.match-flow span {
+  color: var(--light);
+  font-weight: 700;
+}
+
+.match-flow small {
+  margin-top: 0.4rem;
+  color: var(--game-muted);
+  line-height: 1.45;
+}
+
+.case-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.system-list {
+  padding: 1.5rem 1.5rem 1.5rem 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  background: var(--pool-panel);
+}
+
+.system-list li + li {
+  margin-top: 0.65rem;
+}
+
+.design-callout {
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(88, 216, 255, 0.18), rgba(255, 110, 168, 0.14));
+}
+
+.design-callout span,
+.design-callout strong {
+  display: block;
+}
+
+.design-callout span {
+  margin-bottom: 0.75rem;
+  color: var(--pool-blue);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.design-callout strong {
+  font-size: 1.35rem;
+  line-height: 1.35;
+}
+
+.project-media-grid,
+.code-example-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.project-media {
+  overflow: hidden;
+  border: 1px solid rgba(88, 216, 255, 0.24);
+  border-radius: var(--radius);
+  background: var(--pool-panel);
+}
+
+.project-media--wide {
+  margin-top: 2rem;
+}
+
+.project-media img {
+  width: 100%;
+  display: block;
+  background: #050b14;
+}
+
+.project-media--blueprint img {
+  aspect-ratio: 621 / 643;
+  object-fit: contain;
+}
+
+.project-media figcaption {
+  padding: 1rem 1.25rem;
+  color: var(--game-muted);
+  font-size: 0.95rem;
+}
+
+.code-example {
+  min-width: 0;
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  background: var(--pool-panel);
+}
+
+.code-example-grid .code-example {
+  margin-top: 0;
+}
+
+.code-example__heading {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.code-example__heading h3 {
+  margin: 0;
+}
+
+.code-example__heading span {
+  color: var(--pool-pink);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.85rem;
+}
+
+.code-example > p {
+  max-width: 800px;
+  color: var(--game-muted);
+}
+
+.code-example pre {
+  margin: 1.25rem 0 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid rgba(88, 216, 255, 0.18);
+  border-radius: calc(var(--radius) - 4px);
+  background: #050a12;
+}
+
+.code-example code {
+  color: #e8f7ff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  tab-size: 4;
+}
+
+.case-conclusion {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.case-conclusion h2 {
+  margin-bottom: 1rem;
+}
+
+.poolstory-detail-page .privacy-note {
+  padding: 1.5rem;
+  border-left: 3px solid var(--pool-pink);
+  background: var(--pool-panel);
+  border-left-color: var(--pool-pink);
+}
+
+@media (max-width: 900px) {
+  .match-flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .impact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .poolstory-hero-image {
+    aspect-ratio: 16 / 8;
+  }
+
+  .project-facts,
+  .match-flow,
+  .case-split,
+  .project-media-grid,
+  .code-example-grid,
+  .case-conclusion {
+    grid-template-columns: 1fr;
+  }
+
+  .code-example__heading {
+    flex-direction: column;
+  }
+
+  .case-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+  }
+}

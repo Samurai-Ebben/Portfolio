@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="PoolStory multiplayer gameplay programming and development leadership case study."
+  >
+  <title>PoolStory — Ebben’s Portfolio</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles/game.css">
+  <link rel="stylesheet" href="../../styles/game-detail.css">
+  <link rel="stylesheet" href="../../styles/poolstory.css">
+</head>
+<body class="game-page game-detail-page poolstory-detail-page">
+  <header class="header poolstory-hero">
+    <div class="hero container">
+      <p class="game-project-label">Company project · Unreal Engine 5</p>
+      <h1>PoolStory</h1>
+      <p class="poolstory-lead">
+        A 5v5 hero-based PvP game built around water-powered weapons. I worked
+        as Development Lead, Gameplay Programmer, and Game Designer, helping
+        turn an unstable prototype into a smaller and more playable multiplayer game.
+      </p>
+
+      <div class="poolstory-hero-image">
+        <img
+          src="images/Poolstory_SplashArt.jpg"
+          alt="PoolStory characters relaxing in a swimming pool"
+        >
+      </div>
+
+      <dl class="project-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Development Lead · Gameplay Programmer · Game Designer</dd>
+        </div>
+        <div>
+          <dt>Focus</dt>
+          <dd>Multiplayer · Combat · Swimming · UI · Project stabilization</dd>
+        </div>
+        <div>
+          <dt>Technology</dt>
+          <dd>Unreal Engine 5 · C++ · GAS · Steam</dd>
+        </div>
+      </dl>
+    </div>
+
+    <nav class="nav" aria-label="Project navigation">
+      <ul>
+        <li><a href="../../GameDev/">Game portfolio</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#multiplayer">Multiplayer</a></li>
+        <li><a href="#combat">Combat</a></li>
+        <li><a href="#weapons">Weapon design</a></li>
+        <li><a href="#swimming">Swimming</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="leadership" class="container case-section">
+      <div class="case-section__heading">
+        <p class="game-project-label">Ownership and direction</p>
+        <h2>Rescoping and stabilizing the project</h2>
+      </div>
+
+      <div class="case-copy">
+        <p>
+          The original concept was too large for the project’s circumstances and
+          several core systems were unreliable. I helped redefine it as a focused
+          5v5 game, contributed to its design direction, and worked across systems
+          instead of treating problems as isolated features.
+        </p>
+        <p>
+          As Development Lead, my contribution included technical decision-making,
+          integration work, debugging, and keeping the playable experience moving
+          forward while the team and project were changing.
+        </p>
+      </div>
+
+      <div class="impact-grid">
+        <article>
+          <h3>Inherited</h3>
+          <p>An oversized concept, unstable multiplayer flow, and disconnected gameplay systems.</p>
+        </article>
+        <article>
+          <h3>My approach</h3>
+          <p>Reduce the scope, identify the playable core, and repair the foundations in priority order.</p>
+        </article>
+        <article>
+          <h3>Result</h3>
+          <p>A coherent multiplayer loop with teams, combat, scoring, feedback, and round completion.</p>
+        </article>
+      </div>
+
+    </section>
+
+    <section id="multiplayer" class="container case-section">
+      <div class="case-section__heading">
+        <p class="game-project-label">End-to-end ownership</p>
+        <h2>Multiplayer match flow</h2>
+      </div>
+
+      <p class="case-intro">
+        I worked on the systems that connect a player’s first network action to
+        the end of a round: Steam sessions, lobby state, team selection, spawning,
+        match flow, scoring, and replicated UI feedback.
+      </p>
+
+      <ol class="match-flow" aria-label="PoolStory multiplayer match flow">
+        <li><span>Create or join</span><small>Steam session and server browser</small></li>
+        <li><span>Choose a team</span><small>Lobby information and team distribution</small></li>
+        <li><span>Spawn</span><small>Team-aware spawning and respawning</small></li>
+        <li><span>Play</span><small>Replicated combat, health, score, and HUD</small></li>
+        <li><span>Finish</span><small>Round timer and winner announcement</small></li>
+      </ol>
+
+      <figure class="project-media project-media--wide">
+        <img
+          src="media/multiplayer-host-client.gif"
+          alt="PoolStory host and client creating and finding a multiplayer session"
+          loading="lazy"
+        >
+        <figcaption>
+          An early functional multiplayer prototype showing session hosting and a
+          second client connecting. The interface remained in blockout form while
+          the network flow was being proven.
+        </figcaption>
+      </figure>
+
+      <article class="code-example">
+        <div class="code-example__heading">
+          <div>
+            <p class="game-project-label">C++ excerpt</p>
+            <h3>Server-controlled round completion</h3>
+          </div>
+          <span>PSGM_TDM.cpp</span>
+        </div>
+        <p>
+          The authoritative game mode evaluates team scores and advances the round
+          as soon as the configured kill limit is reached.
+        </p>
+        <pre><code>bool APSGM_TDM::CheckRoundOver_Implementation()
+{
+    if (APSGameStateBase* GameState = GetGameState&lt;APSGameStateBase&gt;())
+    {
+        for (const FTeamData&amp; Team : GameState-&gt;GetTeamsData())
+        {
+            if (Team.Score &gt;= KillLimit)
+            {
+                EndRound(Team.TeamRole);
+                return true;
+            }
+        }
+    }
+
+    return false;
+}</code></pre>
+      </article>
+    </section>
+
+    <section id="combat" class="container case-section">
+      <div class="case-section__heading">
+        <p class="game-project-label">Gameplay Ability System</p>
+        <h2>Combat and damage foundation</h2>
+      </div>
+
+      <div class="case-split">
+        <div class="case-copy">
+          <p>
+            I repaired and extended the GAS-based foundation used for player health,
+            damage, and weapon attacks. This included reliable replicated feedback and
+            rules that the rest of the combat experience could build on.
+          </p>
+          <p>
+            I also implemented body-part damage multipliers, corrected friendly-fire
+            behavior, and connected combat events to UI such as overhead health and the
+            kill feed. I did not create the unfinished hero abilities.
+          </p>
+        </div>
+
+        <ul class="system-list">
+          <li>GAS health and damage attributes</li>
+          <li>Body-part damage multipliers</li>
+          <li>Friendly-fire validation</li>
+          <li>Replicated overhead health feedback</li>
+          <li>Kill feed and combat UI</li>
+        </ul>
+      </div>
+
+      <figure class="project-media project-media--wide">
+        <img
+          src="media/shooting.gif"
+          alt="PoolStory player firing a water weapon at another networked player"
+          loading="lazy"
+        >
+        <figcaption>
+          Networked weapon fire with replicated player health and match HUD feedback.
+        </figcaption>
+      </figure>
+
+      <div class="project-media-grid">
+        <figure class="project-media">
+          <img
+            src="media/body-part-damage.gif"
+            alt="PoolStory body-part damage system being tested during combat"
+            loading="lazy"
+          >
+          <figcaption>
+            Body-region hits feed different multipliers into the shared GAS damage path.
+          </figcaption>
+        </figure>
+        <figure class="project-media project-media--blueprint">
+          <img
+            src="media/body-part-blueprint.png"
+            alt="Unreal Engine Blueprint mapping skeletal bone names to body-part categories"
+            loading="lazy"
+          >
+          <figcaption>
+            The Blueprint maps skeletal bone names into body regions before the C++
+            attack path resolves and applies the appropriate damage multiplier.
+          </figcaption>
+        </figure>
+      </div>
+
+      <article class="code-example">
+        <div class="code-example__heading">
+          <div>
+            <p class="game-project-label">C++ excerpt</p>
+            <h3>Body-part damage through GAS</h3>
+          </div>
+          <span>PSGABaseAttack.cpp</span>
+        </div>
+        <p>
+          A hit-specific multiplier is resolved from the target, bounded, and folded
+          into the damage magnitude before the Gameplay Effect is applied.
+        </p>
+        <pre><code>float BodyPartMultiplier = 1.f;
+
+if (APSCharacterBase* TargetCharacter = Cast&lt;APSCharacterBase&gt;(TargetActor))
+{
+    if (UBodyPartDamageComponent* DamageComponent =
+        TargetCharacter-&gt;FindComponentByClass&lt;UBodyPartDamageComponent&gt;())
+    {
+        BodyPartMultiplier =
+            DamageComponent-&gt;GetBodyPartDamageMultiplier(Hit);
+    }
+}
+
+BodyPartMultiplier = FMath::Clamp(BodyPartMultiplier, 1.f, 100.f);
+const float FinalMultiplier = HitAreaDamageLevel * BodyPartMultiplier;
+const float FinalDamage = Damage * -1.f * DealDamageLevel * FinalMultiplier;
+
+SpecHandle.Data-&gt;SetSetByCallerMagnitude(
+    FGameplayTag::RequestGameplayTag(FName("Data.Damage")), FinalDamage);
+SourceASC-&gt;ApplyGameplayEffectSpecToTarget(*SpecHandle.Data, TargetASC);</code></pre>
+      </article>
+    </section>
+
+    <section id="weapons" class="container case-section">
+      <div class="case-section__heading">
+        <p class="game-project-label">Programming and game design</p>
+        <h2>Rechargeable water weapons</h2>
+      </div>
+
+      <div class="case-split">
+        <div class="case-copy">
+          <p>
+            I designed the weapon resource to behave more like Rocket League boost
+            than a traditional magazine. Firing continuously spends a readable water
+            reserve, while the recharge loop keeps resource decisions active during combat.
+          </p>
+          <p>
+            This joined weapon behavior, HUD feedback, and encounter design around one
+            understandable resource instead of treating ammunition as a disconnected counter.
+          </p>
+        </div>
+
+        <aside class="design-callout">
+          <span>Design goal</span>
+          <strong>Make ammunition management continuous, visible, and fun.</strong>
+        </aside>
+      </div>
+
+      <figure class="project-media project-media--wide">
+        <img
+          src="media/weapon-charge-reload.gif"
+          alt="PoolStory water weapon consuming and replenishing its charge"
+          loading="lazy"
+        >
+        <figcaption>
+          The weapon’s water reserve is consumed during combat and replenished through
+          the recharge interaction, with the current value reflected in the HUD.
+        </figcaption>
+      </figure>
+
+      <div class="code-example-grid">
+        <article class="code-example">
+          <div class="code-example__heading">
+            <div>
+              <p class="game-project-label">C++ excerpt</p>
+              <h3>Continuous charge consumption</h3>
+            </div>
+            <span>PSWeaponBase.cpp</span>
+          </div>
+          <p>
+            Charge is bounded at zero and the update is broadcast only when its value changes.
+          </p>
+          <pre><code>void APSWeaponBase::ConsumeCharge(float Amount)
+{
+    const float OldCharge = CurrentCharge;
+    CurrentCharge = FMath::Max(CurrentCharge - Amount, 0.f);
+
+    if (!FMath::IsNearlyEqual(OldCharge, CurrentCharge))
+    {
+        BroadcastChargeChanged();
+    }
+}</code></pre>
+        </article>
+
+        <article class="code-example">
+          <div class="code-example__heading">
+            <div>
+              <p class="game-project-label">C++ excerpt</p>
+              <h3>Water-triggered recharge</h3>
+            </div>
+            <span>PSReloadWeaponFromWaterAbility.cpp</span>
+          </div>
+          <p>
+            The GAS ability recharges the equipped weapon over time and ends when the
+            underwater gameplay tag is removed.
+          </p>
+          <pre><code>GetWorld()-&gt;GetTimerManager().SetTimer(
+    WaterReloadTimerHandle,
+    this,
+    &amp;UPSReloadWeaponFromWaterAbility::PerformRecharge,
+    TickRate,
+    true);
+
+UAbilityTask_WaitGameplayTagRemoved* WaitForExit =
+    UAbilityTask_WaitGameplayTagRemoved::WaitGameplayTagRemove(
+        this, UnderwaterTag, nullptr, true);
+
+WaitForExit-&gt;Removed.AddUniqueDynamic(
+    this, &amp;UPSReloadWeaponFromWaterAbility::OnUnderwaterTagRemoved);
+WaitForExit-&gt;ReadyForActivation();</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="swimming" class="container case-section">
+      <div class="case-section__heading">
+        <p class="game-project-label">Character movement</p>
+        <h2>Networked swimming mechanics</h2>
+      </div>
+
+      <div class="case-split">
+        <div class="case-copy">
+          <p>
+            I implemented the character’s swimming controls and improved how movement
+            transitions between land and water. While swimming, horizontal movement is
+            calculated from the full camera rotation so the player can move naturally
+            through three-dimensional space, with a separate input controlling ascent
+            and descent.
+          </p>
+          <p>
+            The character’s in-water and underwater states are replicated through the
+            server. Those states also connect swimming to underwater Gameplay Effects
+            and the water-based weapon recharge loop.
+          </p>
+        </div>
+
+        <ul class="system-list">
+          <li>Camera-relative underwater movement</li>
+          <li>Independent vertical swim input</li>
+          <li>Replicated water-state transitions</li>
+          <li>Underwater GAS state</li>
+          <li>Land-to-water movement switching</li>
+        </ul>
+      </div>
+
+      <article class="code-example">
+        <div class="code-example__heading">
+          <div>
+            <p class="game-project-label">C++ excerpt</p>
+            <h3>Camera-relative three-dimensional movement</h3>
+          </div>
+          <span>PSCharacterBase.cpp</span>
+        </div>
+        <p>
+          Swimming uses the camera’s full orientation for horizontal input, while a
+          separate axis adds vertical movement only when the character is swimming.
+        </p>
+        <pre><code>if (GetCharacterMovement()-&gt;IsSwimming())
+{
+    const FRotator ControlRotation = Controller-&gt;GetControlRotation();
+    const FVector Forward =
+        FRotationMatrix(ControlRotation).GetUnitAxis(EAxis::X);
+    const FVector Right =
+        FRotationMatrix(ControlRotation).GetUnitAxis(EAxis::Y);
+
+    AddMovementInput(Forward, MoveAxisValue.Y);
+    AddMovementInput(Right, MoveAxisValue.X);
+}
+
+void APSCharacterBase::Swim(const FInputActionValue&amp; Value)
+{
+    if (!GetCharacterMovement()-&gt;IsSwimming())
+        return;
+
+    AddMovementInput(FVector::UpVector, Value.Get&lt;float&gt;());
+}</code></pre>
+      </article>
+    </section>
+
+    <section class="container case-section case-conclusion">
+      <div>
+        <p class="game-project-label">What this project demonstrates</p>
+        <h2>Technical leadership under imperfect conditions</h2>
+        <p>
+          PoolStory shows my ability to reduce scope, repair unfamiliar systems,
+          connect multiplayer gameplay from lobby to result, and contribute design
+          ideas while leading development across a changing project.
+        </p>
+      </div>
+      <p class="privacy-note">
+        Some implementation details, internal materials, and unfinished work are
+        intentionally omitted because of confidentiality agreements.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Ebben. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
