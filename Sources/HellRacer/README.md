@@ -203,7 +203,7 @@ The ghost kart is the last best saved race of the player. It gives the player a 
 ### The Launcher
 The launcher serves as a crucial component in any racing game, playing an integral role in enhancing gameplay dynamics. In this particular kart racing game, the launcher functions as a mini-game, where players must strategically accelerate, aligning the arrow with the green zone to achieve an optimal start advantage.
 
-Oh, and in case you haven’t noticed, there’s a giant eyeball in the background. I synced the leds animations—blinking and changing pupil colors—with the launcher sequence. After the launch, the eye flies to the starting line and just stares at the players when they get close, adding a bit of a creepy vibe!
+Oh, and in case you haven’t noticed, there’s a giant eyeball in the background. I synced the LED animations, including blinking and changing pupil colors, with the launcher sequence. After the launch, the eye flies to the starting line and just stares at the players when they get close, adding a bit of a creepy vibe!
 
 ![](/Sources/HellRacer/Images/Counter.gif)
 

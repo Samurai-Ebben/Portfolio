@@ -102,6 +102,8 @@
 
 .software-project-list {
   margin-top: 3rem;
+  display: grid;
+  gap: 2rem;
 }
 
 .software-skills {
@@ -211,6 +213,49 @@
   object-position: center;
 }
 
+.software-project-card__visual {
+  min-height: 360px;
+  padding: clamp(2rem, 5vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(94, 234, 212, 0.3), transparent 30%),
+    linear-gradient(145deg, #102d38, #07111f 70%);
+}
+
+.software-project-card__visual .gymbro-mark {
+  width: 88px;
+  aspect-ratio: 1;
+  border: 2px solid var(--software-accent);
+  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--software-accent);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  transform: rotate(-4deg);
+}
+
+.software-project-card__visual strong,
+.software-project-card__visual span {
+  display: block;
+}
+
+.software-project-card__visual strong {
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+.software-project-card__visual span {
+  margin-top: 0.65rem;
+  color: var(--software-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .software-project-card__content {
   padding: 3rem;
   display: flex;
@@ -264,6 +309,10 @@
     height: auto;
     min-height: 0;
     aspect-ratio: 16 / 9;
+  }
+
+  .software-project-card__visual {
+    min-height: 260px;
   }
 
   .software-project-card__content {

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="GymBro fitness coaching platform case study, currently in development."
+  >
+  <title>GymBro | Ebben’s Portfolio</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../styles/software.css">
+  <link rel="stylesheet" href="../../styles/software-project.css">
+  <link rel="stylesheet" href="../../styles/gymbro.css">
+</head>
+<body class="software-page gymbro-page">
+  <header class="project-detail-header">
+    <nav class="software-nav container" aria-label="Project navigation">
+      <a class="software-nav__home" href="../">
+        <span aria-hidden="true">←</span> Software portfolio
+      </a>
+      <ul>
+        <li><a href="#product">Product</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#status">Status</a></li>
+      </ul>
+    </nav>
+
+    <div class="project-detail-hero container">
+      <div class="gymbro-status-row">
+        <p class="project-detail-label">Personal product</p>
+        <span class="development-status">In development</span>
+      </div>
+      <h1>GymBro</h1>
+      <p class="project-detail-introduction">
+        A connected fitness-coaching platform that gives clients a mobile training
+        experience and gives trainers web tools for managing individualized plans.
+      </p>
+
+      <dl class="project-facts">
+        <div>
+          <dt>Role</dt>
+          <dd>Full-stack developer · Product designer</dd>
+        </div>
+        <div>
+          <dt>Platforms</dt>
+          <dd>Mobile client · Trainer web dashboard</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>Expo · React Native · Next.js · TypeScript · Supabase</dd>
+        </div>
+      </dl>
+
+      <div class="gymbro-product-visual" aria-label="GymBro product architecture overview">
+        <article>
+          <span>Client</span>
+          <strong>Mobile app</strong>
+          <small>Training · Meals · Recovery · Progress</small>
+        </article>
+        <div class="gymbro-connection" aria-hidden="true"></div>
+        <article class="gymbro-product-visual__core">
+          <span>Shared platform</span>
+          <strong>Supabase</strong>
+          <small>Authentication · PostgreSQL · Storage · Access policies</small>
+        </article>
+        <div class="gymbro-connection" aria-hidden="true"></div>
+        <article>
+          <span>Coach</span>
+          <strong>Trainer dashboard</strong>
+          <small>Clients · Workouts · Meals · Results</small>
+        </article>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="product" class="container project-detail-overview">
+      <div>
+        <p class="project-detail-label">The product</p>
+        <h2>One coaching relationship, two focused experiences</h2>
+      </div>
+      <div class="project-detail-copy">
+        <p>
+          GymBro began as a mobile fitness application and grew into a connected
+          system for clients and trainers. Clients receive their programs, record
+          completed work, review meals, and monitor recovery and progress from the app.
+        </p>
+        <p>
+          Trainers use a separate web dashboard to manage clients and create or edit
+          workout and meal plans. Both applications work against the same secured data
+          model so updates remain connected instead of being copied between tools.
+        </p>
+      </div>
+    </section>
+
+    <section id="architecture" class="project-detail-challenge">
+      <div class="container">
+        <p class="project-detail-label">System design</p>
+        <h2>Built around shared data with role-specific access</h2>
+
+        <div class="challenge-grid">
+          <article>
+            <h3>Expo mobile application</h3>
+            <p>
+              File-based routing, reusable themed components, authenticated user state,
+              camera and storage integration, native video, haptics, and 3D rendering.
+            </p>
+          </article>
+          <article>
+            <h3>Next.js trainer dashboard</h3>
+            <p>
+              Server-rendered client views and server actions for creating, validating,
+              editing, and deleting individualized workout and meal-plan data.
+            </p>
+          </article>
+          <article>
+            <h3>Supabase backend</h3>
+            <p>
+              Authentication, relational PostgreSQL data, private progress-photo storage,
+              and migrations that evolve the product without discarding existing data.
+            </p>
+          </article>
+          <article>
+            <h3>Access boundaries</h3>
+            <p>
+              Coaching relationships and row-level access rules limit trainers to
+              approved clients while users retain access to their own information.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container">
+      <p class="project-detail-label">Implemented work</p>
+      <h2>Features working in the current project</h2>
+
+      <div class="feature-grid gymbro-feature-grid">
+        <article>
+          <h3>Workout execution</h3>
+          <p>
+            Assigned programs, workout days, exercise completion, sets and weight logs,
+            completion feedback, workout history, and optional tutorial videos.
+          </p>
+        </article>
+        <article>
+          <h3>Trainer programming</h3>
+          <p>
+            Client dashboards and validated tools for creating and editing workout days,
+            exercises, muscle assignments, meal plans, ingredients, and instructions.
+          </p>
+        </article>
+        <article>
+          <h3>Recovery visualization</h3>
+          <p>
+            An interactive 3D body model maps recovery values to muscle groups and makes
+            training readiness easier to inspect than a flat list of numbers.
+          </p>
+        </article>
+        <article>
+          <h3>Progress photography</h3>
+          <p>
+            In-app camera capture, private storage, paginated history, and a consistent
+            photo guide help users compare progress over time.
+          </p>
+        </article>
+        <article>
+          <h3>Meal plans</h3>
+          <p>
+            Clients can inspect trainer-assigned meals, calories, ingredients, scheduled
+            times, and cooking instructions from the mobile application.
+          </p>
+        </article>
+        <article>
+          <h3>Authentication and themes</h3>
+          <p>
+            Account creation, sign-in state, protected application routing, sign-out,
+            and device-persisted visual themes are already integrated.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="project-detail-gallery gymbro-engineering">
+      <div class="container">
+        <p class="project-detail-label">Engineering quality</p>
+        <h2>Validation is part of the feature, not an afterthought</h2>
+
+        <div class="gymbro-engineering-grid">
+          <article>
+            <span>Trainer web</span>
+            <h3>Workout-plan validation</h3>
+            <p>
+              Tests cover malformed sets, invalid library IDs, overlapping muscle groups,
+              duplicate selections, ordering gaps, and actionable database errors.
+            </p>
+          </article>
+          <article>
+            <span>Mobile</span>
+            <h3>Tutorial-link validation</h3>
+            <p>
+              Tests accept supported HTTPS media while rejecting unsafe schemes,
+              embedded credentials, ordinary web pages, and unsupported video links.
+            </p>
+          </article>
+          <article>
+            <span>Database</span>
+            <h3>Migration-driven development</h3>
+            <p>
+              Versioned migrations track profiles, coaching access, workout data,
+              exercise logs, meal plans, muscle metadata, and private photo storage.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="status" class="container gymbro-status-section">
+      <div>
+        <p class="project-detail-label">Current status</p>
+        <h2>Useful now, still becoming a finished product</h2>
+        <p>
+          The core workflow between clients and trainers, along with its supporting data model, is implemented.
+          The project is still under active development, with interface refinement,
+          broader end-to-end testing, deployment work, and production readiness remaining.
+          Subscription billing is not implemented and is not presented as a completed feature.
+        </p>
+      </div>
+      <aside>
+        <strong>Why it belongs in the portfolio now</strong>
+        <p>
+          GymBro demonstrates product thinking across mobile, web, backend, security,
+          data modeling, validation, and user experience, not only isolated screens.
+        </p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="software-footer">
+    <div class="container">
+      <p>&copy; 2026 Ebben. All rights reserved.</p>
+      <a href="../">Back to software projects</a>
+    </div>
+  </footer>
+</body>
+</html>

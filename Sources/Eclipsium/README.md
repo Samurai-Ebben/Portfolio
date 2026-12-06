@@ -73,7 +73,7 @@ Objective: Overhaul the original “darkness” damage-over-time effect and enha
 
 **Editor Integration**
 
-- Leveraged Unity’s OnSceneGUI to draw handles in the Scene view—points can be clicked, dragged, or deleted.
+- Leveraged Unity’s OnSceneGUI to draw handles in the Scene view. Points can be clicked, dragged, or deleted.
 
 - Custom inspector buttons (“Add Curve”, “Undo Last”) call repository commands to modify the underlying point list and auto-commit changes to version control.
 
@@ -82,7 +82,7 @@ Objective: Overhaul the original “darkness” damage-over-time effect and enha
 
 - Vertex Remapping Algorithm
 
-- UV-Driven Projection: Each deformable mesh is textured with a special UV channel where the U coordinate is re-interpreted as the distance along our spline (0–1) and the V coordinate as the lateral offset.
+- UV-Driven Projection: Each deformable mesh is textured with a special UV channel where the U coordinate represents a position between 0 and 1 along the spline and the V coordinate represents lateral offset.
 
 - Sample Spline: For every vertex, I sample position = spline.GetPoint(u) and tangent = spline.GetTangent(u).
 
@@ -104,7 +104,7 @@ To create moments where the player walks “up” walls or “down” inverted s
 
 - If the player straddles multiple splines (e.g. at a junction), I blend normals based on proximity to each path.
 
-- Gravity Vector Rotation Desired Down: Set desiredDown = –sampledNormal.
+- Gravity Vector Rotation Desired Down: Set desiredDown = -sampledNormal.
 Smooth Transition: Rather than snapping, I slerp from the current gravity direction to desiredDown over 0.25 s, so the world “rotates” gently beneath the player.
 
 - Character Controller Integration: I feed the updated gravity vector into our custom controller (controller.ApplyGravity(gravityVector);) and rotate the player’s root so “up” always opposes gravity.

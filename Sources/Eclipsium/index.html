@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ECLIPSIUM — Ebben’s Portfolio</title>
+  <title>ECLIPSIUM | Ebben’s Portfolio</title>
   <link rel="stylesheet" href="../../styles.css" />
   <link rel="stylesheet" href="../../styles/game.css" />
   <link rel="stylesheet" href="../../styles/game-detail.css" />
@@ -131,7 +131,7 @@
       <h1>ECLIPSIUM</h1>
       <p>
         At Housefire Games, I partnered with designers, artists, and senior engineers
-        to build, optimize, and elevate core systems—helping deliver and launch
+        to build, optimize, and elevate core systems, helping deliver and launch
         their debut game, <strong>ECLIPSIUM</strong>.
       </p>
     </div>
@@ -185,7 +185,7 @@
         To ensure both rigs stayed in sync, I extended Unity’s Spline system to
         mirror root transforms between them. During a transition, a coroutine
         smoothly interpolates position, rotation, and scale over a configurable
-        duration—preventing any jitter on complex geometry.
+        duration, preventing jitter on complex geometry.
       </p>
       <p>
         Finally, I added collision checks: if the target form’s collider would
@@ -221,7 +221,7 @@
       </p>
       <p>
         Anticipatory VFX cues (tendrils) appear just before the darkness consumes
-        the player—providing clear visual telegraphing and improving fairness.
+        the player, providing clear visual telegraphing and improving fairness.
       </p>
 
       <h3>Tentacle System</h3>
@@ -285,7 +285,7 @@
       <p>
         Once splines were in place, I built a vertex-remapping system that “bends”
         meshes along curves. Each deformable mesh uses a UV channel where U = distance
-        along spline (0–1) and V = lateral offset. At runtime, I sample:
+        between 0 and 1 along the spline, while V represents lateral offset. At runtime, I sample:
       </p>
       <ul>
         <li><code>position = spline.GetPoint(u)</code></li>
@@ -303,7 +303,7 @@
       <p>
         1. Sample the nearest spline normal at the player’s attach point via
         <code>GetNormal(u)</code>.  
-        2. Compute <code>desiredDown = –sampledNormal</code>.  
+        2. Compute <code>desiredDown = -sampledNormal</code>.
         3. Slerp from the current gravity vector to <code>desiredDown</code> over
         0.25s for a smooth transition.  
         4. Feed that gravity into our custom controller (<code>controller.ApplyGravity()</code>)

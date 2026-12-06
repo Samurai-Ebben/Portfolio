@@ -1,0 +1,185 @@
+.gymbro-page {
+  --gymbro-blue: #79b8ff;
+  --gymbro-violet: #a78bfa;
+}
+
+.gymbro-page .project-detail-header {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(94, 234, 212, 0.14), transparent 30%),
+    radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.13), transparent 28%),
+    var(--software-bg);
+}
+
+.gymbro-status-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gymbro-status-row .project-detail-label {
+  margin: 0;
+}
+
+.development-status {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(121, 184, 255, 0.45);
+  border-radius: 999px;
+  color: var(--gymbro-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.gymbro-product-visual {
+  margin-top: 4rem;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  background: rgba(4, 11, 20, 0.7);
+}
+
+.gymbro-product-visual article {
+  min-height: 180px;
+  padding: 1.5rem;
+  border: 1px solid rgba(94, 234, 212, 0.22);
+  border-radius: var(--radius);
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  background: var(--software-surface);
+}
+
+.gymbro-product-visual__core {
+  border-color: rgba(167, 139, 250, 0.45) !important;
+}
+
+.gymbro-product-visual span,
+.gymbro-product-visual strong,
+.gymbro-product-visual small {
+  display: block;
+}
+
+.gymbro-product-visual span {
+  color: var(--software-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gymbro-product-visual strong {
+  margin-top: 0.5rem;
+  font-size: 1.35rem;
+}
+
+.gymbro-product-visual small {
+  margin-top: 0.7rem;
+  color: var(--software-muted);
+  line-height: 1.5;
+}
+
+.gymbro-connection {
+  width: 38px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--software-accent), var(--gymbro-violet));
+}
+
+.gymbro-feature-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.gymbro-engineering-grid {
+  margin-top: 3rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.gymbro-engineering-grid article {
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  background: var(--software-card);
+}
+
+.gymbro-engineering-grid span {
+  color: var(--gymbro-blue);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gymbro-engineering-grid h3 {
+  margin: 0.75rem 0 1rem;
+}
+
+.gymbro-engineering-grid p,
+.gymbro-status-section p {
+  color: var(--software-muted);
+}
+
+.gymbro-status-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.gymbro-status-section h2 {
+  max-width: 800px;
+}
+
+.gymbro-status-section > div > p:last-child {
+  max-width: 780px;
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.gymbro-status-section aside {
+  padding: 2rem;
+  border-left: 3px solid var(--gymbro-violet);
+  background: var(--software-surface);
+}
+
+.gymbro-status-section aside strong {
+  font-size: 1.2rem;
+}
+
+.gymbro-status-section aside p {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 900px) {
+  .gymbro-product-visual {
+    grid-template-columns: 1fr;
+  }
+
+  .gymbro-connection {
+    width: 2px;
+    height: 28px;
+    margin: 0 auto;
+  }
+
+  .gymbro-feature-grid,
+  .gymbro-engineering-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 750px) {
+  .gymbro-status-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .gymbro-feature-grid,
+  .gymbro-engineering-grid,
+  .gymbro-status-section {
+    grid-template-columns: 1fr;
+  }
+}
